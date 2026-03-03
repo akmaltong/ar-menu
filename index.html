@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <title>AR Menu Lite</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link type="text/css" href="./styles.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ЭКРАН 1: Загрузка -->
+  <div id="splash-screen" class="screen active">
+    <div class="splash-content">
+      <img src="ar_icon.png" alt="AR Menu" class="splash-logo" />
+      <h1>AR Menu</h1>
+      <p>Смотрите блюда в дополненной реальности</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: Меню -->
+  <div id="menu-screen" class="screen">
+    <div class="menu-header">
+      <h1>Выберите блюдо</h1>
+    </div>
+    <div id="menu-grid" class="menu-grid"></div>
+  </div>
+
+  <!-- ЭКРАН 3: AR Просмотр -->
+  <div id="viewer-screen" class="screen">
+    <button id="back-button" onclick="showScreen('menu')">← Меню</button>
+
+    <model-viewer id="ar-model"
+      ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor"
+      camera-controls loading="eager" shadow-intensity="1" exposure="1">
+
+      <button slot="ar-button" id="ar-button">
+        ОТКРЫТЬ КАМЕРУ (AR)
+      </button>
+
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <div id="ar-prompt" slot="ar-prompt">
+        <img src="ar_hand_prompt.png">
+      </div>
+    </model-viewer>
+  </div>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

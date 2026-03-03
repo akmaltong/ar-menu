@@ -1,0 +1,214 @@
+:not(:defined) > * {
+  display: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* === Экраны === */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 1;
+}
+.screen.active {
+  display: flex;
+}
+
+/* === SPLASH === */
+#splash-screen {
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  flex-direction: column;
+}
+.splash-content {
+  text-align: center;
+}
+.splash-logo {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  border-radius: 24px;
+}
+#splash-screen h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+#splash-screen p {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 30px;
+}
+.splash-loader {
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.splash-loader-bar {
+  width: 40%;
+  height: 100%;
+  background: #4285f4;
+  border-radius: 2px;
+  animation: splashLoad 1.5s ease-in-out infinite;
+}
+@keyframes splashLoad {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* === MENU === */
+#menu-screen {
+  flex-direction: column;
+  background: #111;
+  overflow-y: auto;
+}
+.menu-header {
+  padding: 20px 16px 12px;
+  position: sticky;
+  top: 0;
+  background: #111;
+  z-index: 10;
+}
+.menu-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 8px 16px 24px;
+}
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #1e1e2e;
+  border: 1px solid #2a2a3e;
+  border-radius: 16px;
+  padding: 24px 12px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-card:active {
+  transform: scale(0.96);
+  background: #2a2a4e;
+}
+.menu-card-emoji {
+  font-size: 40px;
+}
+.menu-card-name {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: #ddd;
+}
+
+/* === VIEWER === */
+#viewer-screen {
+  flex-direction: column;
+  background: #000;
+}
+
+#back-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  display: block;
+  flex: 1;
+}
+
+#ar-button {
+  display: block !important;
+  background-color: #4285f4;
+  position: absolute;
+  left: 50%;
+  bottom: 50px;
+  transform: translateX(-50%);
+  padding: 16px 32px;
+  font-family: sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  border-radius: 30px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+model-viewer[ar-status="session-started"] #ar-button {
+  display: none !important;
+}
+
+#ar-prompt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 1000;
+}
+model-viewer[ar-status="session-started"] #ar-prompt {
+  display: block;
+}
+#ar-prompt img {
+  width: 80px;
+  animation: scan 2s infinite ease-in-out;
+}
+@keyframes scan {
+  0% { transform: translateX(-50px) rotate(-15deg); }
+  50% { transform: translateX(50px) rotate(15deg); }
+  100% { transform: translateX(-50px) rotate(-15deg); }
+}
+
+.progress-bar {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 5px;
+  background: rgba(255,255,255,0.1);
+}
+.update-bar {
+  background: #4285f4;
+  height: 100%;
+  width: 0;
+  transition: width 0.3s;
+}
+.hide { display: none; }
